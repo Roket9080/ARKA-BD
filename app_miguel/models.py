@@ -1,4 +1,6 @@
+from django.contrib.auth.models import User
 from django.db import models
+
 
 class UsuarioArka(models.Model):
     identificador_unico = models.CharField(max_length=50, unique=True)
@@ -12,12 +14,12 @@ class UsuarioArka(models.Model):
     creado_en = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        app_label = 'app_miguel'  # <--- Presente en UsuarioArka
+        app_label = 'app_miguel'
 
     def __str__(self):
         return f"{self.identificador_unico} - {self.nombres} {self.apellidos}"
-    
-    
+
+
 class Requerimiento(models.Model):
     identificador = models.CharField(max_length=20, unique=True)
     nombre = models.CharField(max_length=150)
@@ -29,7 +31,18 @@ class Requerimiento(models.Model):
     creado_en = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        app_label = 'app_miguel' 
+        app_label = 'app_miguel'
 
     def __str__(self):
         return f"{self.identificador} - {self.nombre}"
+
+
+class PerfilUsuario(models.Model):
+    usuario = models.OneToOneField(User, on_delete=models.CASCADE, related_name='perfil')
+    avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
+
+    class Meta:
+        app_label = 'app_miguel'
+
+    def __str__(self):
+        return f"Perfil de {self.usuario.username}"

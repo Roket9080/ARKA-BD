@@ -10,5 +10,5 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),             # Para cerrar sesión
     path('usuarios/', views.usuarios_view, name='usuarios'),       # Formulario de registro (RF-NU-001)
     path('requerimientos/', views.requerimientos_view, name='requerimientos'),
-    path('requerimientos2/', views.requerimientos2_view, name='requerimientos2'),
+    path('perfil/editar/', views.editar_perfil, name='editar_perfil'),
 ]

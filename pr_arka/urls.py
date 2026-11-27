@@ -16,5 +16,6 @@ urlpatterns = [
     path('cristian/', include('app_cristian.urls')),
     path('martinez/', include('app_martinez.urls')),
     path('registro/', include('app_sebas.urls')), # O la app de Sebas
-    path('chat/', include('app_chat.urls')),
+    
+    
 ]

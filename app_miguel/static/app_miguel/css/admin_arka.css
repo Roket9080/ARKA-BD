@@ -1,0 +1,113 @@
+/* =========================================================
+   1. LOGIN DEL ADMIN (/admin/login/)
+   ========================================================= */
+body.login-page {
+  background-color: #090812 !important;
+  background-image: 
+    radial-gradient(circle at 18% 20%, rgba(168, 85, 247, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.16) 0%, transparent 45%) !important;
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif !important;
+}
+
+.login-logo img {
+  max-width: 90px !important;
+  height: auto !important;
+  border-radius: 18px !important;
+  mix-blend-mode: lighten !important;
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.7));
+}
+
+.login-box .card {
+  background-color: rgba(20, 17, 36, 0.9) !important;
+  border: 1px solid rgba(168, 85, 247, 0.35) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+}
+
+.login-box-msg {
+  color: #e9d5ff !important;
+  font-weight: 600 !important;
+}
+
+.login-box .form-control,
+.login-box .input-group-text {
+  background-color: #141124 !important;
+  border-color: rgba(168, 85, 247, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.login-box .btn-primary {
+  background: linear-gradient(135deg, #9333ea 0%, #38bdf8 100%) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* =========================================================
+   2. PANEL INTERNO (/admin/) - MODO OSCURO MORADO ARKA
+   ========================================================= */
+html body:not(.login-page),
+html body .wrapper,
+html body .content-wrapper {
+  background-color: #090812 !important;
+  background-image: radial-gradient(circle at 85% 12%, rgba(168, 85, 247, 0.12) 0%, transparent 45%) !important;
+  color: #f3f4f6 !important;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif !important;
+}
+
+/* Barra superior */
+html body .main-header.navbar,
+html body .navbar-white,
+html body .navbar-light {
+  background-color: #110e21 !important;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.25) !important;
+  color: #f3f4f6 !important;
+}
+
+html body .main-header .nav-link,
+html body .main-header .fas,
+html body .main-header .far {
+  color: #e9d5ff !important;
+}
+
+/* Buscador "Buscar Usuarios..." en oscuro */
+html body .main-header input[type="text"],
+html body .main-header .form-control,
+html body .main-header .form-control-navbar {
+  background-color: #17132e !important;
+  border: 1px solid rgba(168, 85, 247, 0.35) !important;
+  color: #ffffff !important;
+  border-radius: 10px 0 0 10px !important;
+}
+
+html body .main-header input::placeholder {
+  color: #9ca3af !important;
+}
+
+html body .main-header button[type="submit"],
+html body .main-header .btn-navbar {
+  background-color: #241c47 !important;
+  border: 1px solid rgba(168, 85, 247, 0.35) !important;
+  border-left: none !important;
+  color: #e9d5ff !important;
+  border-radius: 0 10px 10px 0 !important;
+}
+
+/* =========================================================
+   3. BARRA LATERAL ESTILO ARKA
+   ========================================================= */
+html body .main-sidebar,
+html body .main-sidebar::before,
+html body .sidebar,
+html body [class*="sidebar-dark-"] {
+  background-color: #0e0b1d !important;
+  background-image: linear-gradient(180deg, #130f29 0%, #090714 100%) !important;
+  border-right: 1px solid rgba(168, 85, 247, 0.25) !important;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+html body .brand-link {
+  background-color: #130f29 !important;
+  border-bottom: 1px solid rgba
+}

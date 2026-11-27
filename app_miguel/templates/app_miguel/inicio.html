@@ -6,18 +6,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ARKA - Plataforma de Bienestar & Salud Mental</title>
   
+  <!-- Favicon con el nuevo logo -->
+  <link rel="icon" type="image/jpeg" href="{% static 'app_miguel/img/angel.jpeg' %}">
+
   <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- CSS del Mapa (Leaflet) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <!-- Estilos Personalizados -->
-  <link rel="stylesheet" href="{% static 'app_miguel/css/inicio.css' %}">
+  <link rel="stylesheet" href="{% static 'app_miguel/css/arka.css' %}">
+
+  <!-- Ajustes de posición del Chatbot y estilo del Logo Neón -->
+  <style>
+    .chatbot-container {
+      left: 24px !important;
+      right: auto !important;
+      align-items: flex-start !important;
+    }
+    .chat-window {
+      left: 0 !important;
+      right: auto !important;
+      transform-origin: bottom left !important;
+    }
+    .logo-img-neon {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      mix-blend-mode: lighten;
+      display: block;
+    }
+  </style>
 </head>
-<body>
+<body class="page-inicio">
 
   <!-- Luces ambientales de fondo -->
   <div class="ambient-glow glow-purple"></div>
@@ -31,20 +53,10 @@
 
   <!-- HEADER REORGANIZADO -->
   <header class="header animate-fade-down" style="display: flex; align-items: center; justify-content: space-between; gap: 24px;">
-    <!-- 1. Marca -->
-    <div class="logo-container" style="flex-shrink: 0;">
-      <div class="logo-icon-angel">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Halo -->
-          <ellipse cx="12" cy="3.5" rx="4" ry="1.2" />
-          <!-- Cabeza -->
-          <circle cx="12" cy="7" r="2" />
-          <!-- Alas -->
-          <path d="M10 11C7 10 3 11 2 15C4.5 15.5 7.5 14 9.5 12" />
-          <path d="M14 11C17 10 21 11 22 15C19.5 15.5 16.5 14 14.5 12" />
-          <!-- Túnica -->
-          <path d="M10 12L8 21H16L14 12" />
-        </svg>
+    <!-- 1. Marca con Logo Neón -->
+    <div class="logo-container" style="flex-shrink: 0; display: flex; align-items: center; gap: 10px;">
+      <div class="logo-icon-angel" style="width: 42px; height: 42px; padding: 0; overflow: hidden; background: transparent;">
+        <img src="{% static 'app_miguel/img/angel.jpeg' %}" alt="Logo ARKA" class="logo-img-neon">
       </div>
       <span class="logo-text">ARKA</span>
     </div>
@@ -74,19 +86,19 @@
   <main class="main-grid">
 
     <!-- HERO SECTION -->
-    <section id="inicio" class="hero-section animate-fade-up">
-      <div class="hero-content">
+    <section id="inicio" class="hero-section animate-fade-up" style="display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 820px; margin: 0 auto;">
+      <div class="hero-content" style="display: flex; flex-direction: column; align-items: center;">
         <div class="badge">
           <span class="live-dot"></span>
           <span>Soporte Activo en Tiempo Real</span>
         </div>
         <h1>Tecnología con propósito para <span class="gradient-text">cuidar la vida</span></h1>
-        <p>ARKA integra sistemas de detección temprana, respuesta inmediata en crisis y una comunidad segura respaldada por especialistas en salud mental.</p>
-        <div class="hero-buttons">
+        <p style="max-width: 640px;">ARKA integra sistemas de detección temprana, respuesta inmediata en crisis y una comunidad segura respaldada por especialistas en salud mental.</p>
+        <div class="hero-buttons" style="justify-content: center;">
           <a href="#sos" class="btn btn-primary shine-effect">Atención Inmediata</a>
           <a href="#modulos" class="btn btn-ghost">Explorar Plataforma</a>
         </div>
-        <div class="hero-stats">
+        <div class="hero-stats" style="justify-content: center;">
           <div class="stat-item">
             <strong>24/7</strong>
             <span>Atención activa</span>
@@ -101,23 +113,6 @@
             <strong>0$</strong>
             <span>Sin costo</span>
           </div>
-        </div>
-      </div>
-
-      <!-- REPRODUCTOR DE VIDEO HERO -->
-      <div class="hero-video-wrapper float-animation">
-        <div class="youtube-responsive">
-          <iframe 
-            src="https://www.youtube.com/embed/v5rp_0FlZyk?autoplay=1&mute=1&loop=1&playlist=v5rp_0FlZyk" 
-            title="Suicidio - Salud Mental" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-            referrerpolicy="strict-origin-when-cross-origin" 
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="video-badge">
-          <span class="play-icon">▶</span> Video Informativo
         </div>
       </div>
     </section>
@@ -156,19 +151,15 @@
       </div>
 
       <div class="cards-grid">
-        <!-- TARJETA CON VIDEO YOUTUBE -->
+        <!-- TARJETA DE IDENTIFICACIÓN DE SEÑALES -->
         <article class="card card-glow">
-          <div class="card-video-container">
-            <div class="youtube-responsive">
-              <iframe 
-                src="https://www.youtube.com/embed/v5rp_0FlZyk" 
-                title="Suicidio - Salud Mental" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                referrerpolicy="strict-origin-when-cross-origin" 
-                allowfullscreen>
-              </iframe>
-            </div>
+          <div class="card-image-container" style="background: radial-gradient(circle at center, rgba(168, 85, 247, 0.2) 0%, rgba(15, 12, 29, 0.95) 75%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+            <svg width="100%" height="100%" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 180px;">
+              <circle cx="160" cy="90" r="65" stroke="rgba(168, 85, 247, 0.16)" stroke-width="1.2"/>
+              <circle cx="160" cy="90" r="45" stroke="rgba(192, 132, 252, 0.28)" stroke-width="1.2" stroke-dasharray="5 5"/>
+              <path d="M160 116C160 116 126 95 126 73C126 62 135 54 145 54C151 54 157 57 160 62C163 57 169 54 175 54C185 54 194 62 194 73C194 95 160 116 160 116Z" fill="rgba(24, 18, 43, 0.9)" stroke="#c084fc" stroke-width="2"/>
+              <path d="M136 82H148L153 71L161 93L167 78L171 82H184" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
           <div class="card-body">
             <span class="card-tag">Prevención & Guía</span>
@@ -178,9 +169,19 @@
         </article>
 
         <!-- TARJETA SOS -->
-        <article class="card card-glow">
-          <div class="card-image-container">
-            <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=600&q=80" alt="Botón SOS" class="card-img">
+        <article class="card card-glow" onclick="window.location.href='#sos'" style="cursor: pointer;" title="Ver líneas de emergencia SOS">
+          <div class="card-image-container" style="background: radial-gradient(circle at center, rgba(244, 63, 94, 0.22) 0%, rgba(15, 12, 29, 0.95) 75%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+            <svg width="100%" height="100%" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 180px;">
+              <circle cx="160" cy="90" r="68" stroke="rgba(244, 63, 94, 0.16)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <circle cx="160" cy="90" r="48" stroke="rgba(251, 113, 133, 0.28)" stroke-width="1.4"/>
+              <circle cx="94" cy="90" r="6" fill="rgba(24, 18, 43, 0.95)" stroke="#fb7185" stroke-width="2"/>
+              <path d="M100 90H122" stroke="rgba(251, 113, 133, 0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle cx="226" cy="90" r="6" fill="rgba(24, 18, 43, 0.95)" stroke="#fb7185" stroke-width="2"/>
+              <path d="M198 90H220" stroke="rgba(251, 113, 133, 0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M160 54C144.536 54 132 66.536 132 82C132 101.5 160 126 160 126C160 126 188 101.5 188 82C188 66.536 175.464 54 160 54Z" fill="rgba(24, 18, 43, 0.92)" stroke="#f43f5e" stroke-width="2.2"/>
+              <circle cx="160" cy="81" r="10" fill="rgba(244, 63, 94, 0.2)" stroke="#fda4af" stroke-width="1.8"/>
+              <circle cx="160" cy="81" r="3.5" fill="#ffe4e6"/>
+            </svg>
           </div>
           <div class="card-body">
             <span class="card-tag emergency">Crítico</span>
@@ -189,15 +190,25 @@
           </div>
         </article>
 
-        <!-- TARJETA DE GEOLOCALIZACIÓN -->
-        <article class="card card-glow">
-          <div class="card-image-container">
-            <div id="map"></div>
+        <!-- TARJETA DE ACOMPAÑAMIENTO IA -->
+        <article class="card card-glow" id="card-ia" style="cursor: pointer;" title="Haz clic para iniciar conversación">
+          <div class="card-image-container" style="background: radial-gradient(circle at center, rgba(168, 85, 247, 0.22) 0%, rgba(15, 12, 29, 0.95) 75%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+            <svg width="100%" height="100%" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 180px;">
+              <circle cx="160" cy="90" r="68" stroke="rgba(168, 85, 247, 0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+              <circle cx="160" cy="90" r="46" stroke="rgba(192, 132, 252, 0.28)" stroke-width="1.2"/>
+              <path d="M88 78V102M78 84V96M98 72V108" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+              <path d="M232 78V102M242 84V96M222 72V108" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+              <rect x="130" y="62" width="60" height="52" rx="16" fill="rgba(24, 18, 43, 0.9)" stroke="#c084fc" stroke-width="2"/>
+              <path d="M148 114L140 124V114" fill="rgba(24, 18, 43, 0.9)"/>
+              <path d="M148 114L140 124V114" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M160 74C160 82 166 88 174 88C166 88 160 94 160 102C160 94 154 88 146 88C154 88 160 82 160 74Z" fill="#e9d5ff"/>
+              <circle cx="173" cy="75" r="2" fill="#38bdf8"/>
+            </svg>
           </div>
           <div class="card-body">
-            <span class="card-tag">Ubicación Activa</span>
-            <h3>Geolocalización en Tiempo Real</h3>
-            <p>Visualiza tu posición actual para una mejor atención y respuesta en situaciones de auxilio.</p>
+            <span class="card-tag">Asistente Virtual 24/7</span>
+            <h3>Acompañamiento IA</h3>
+            <p>Espacio seguro y confidencial disponible en todo momento para escucharte, guiarte y brindarte herramientas de calma.</p>
           </div>
         </article>
       </div>
@@ -263,20 +274,14 @@
     </aside>
   </main>
 
-  <!-- WIDGET DEL CHATBOT FLOTANTE -->
+  <!-- WIDGET DEL CHATBOT FLOTANTE (A LA IZQUIERDA) -->
   <div class="chatbot-container">
     <!-- Ventana del Chat -->
     <div class="chat-window" id="chatWindow">
       <div class="chat-header">
         <div class="chat-user-info">
-          <div class="chat-avatar">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="3.5" rx="4" ry="1.2" />
-              <circle cx="12" cy="7" r="2" />
-              <path d="M10 11C7 10 3 11 2 15C4.5 15.5 7.5 14 9.5 12" />
-              <path d="M14 11C17 10 21 11 22 15C19.5 15.5 16.5 14 14.5 12" />
-              <path d="M10 12L8 21H16L14 12" />
-            </svg>
+          <div class="chat-avatar" style="padding: 0; overflow: hidden; background: transparent;">
+            <img src="{% static 'app_miguel/img/angel.jpeg' %}" alt="Asistente ARKA" class="logo-img-neon">
           </div>
           <div>
             <h4>Asistente ARKA</h4>
@@ -315,15 +320,9 @@
   <footer class="footer">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="logo-container">
-          <div class="logo-icon-angel">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="3.5" rx="4" ry="1.2" />
-              <circle cx="12" cy="7" r="2" />
-              <path d="M10 11C7 10 3 11 2 15C4.5 15.5 7.5 14 9.5 12" />
-              <path d="M14 11C17 10 21 11 22 15C19.5 15.5 16.5 14 14.5 12" />
-              <path d="M10 12L8 21H16L14 12" />
-            </svg>
+        <div class="logo-container" style="display: flex; align-items: center; gap: 10px;">
+          <div class="logo-icon-angel" style="width: 38px; height: 38px; padding: 0; overflow: hidden; background: transparent;">
+            <img src="{% static 'app_miguel/img/angel.jpeg' %}" alt="Logo ARKA" class="logo-img-neon">
           </div>
           <span class="logo-text">ARKA</span>
         </div>
@@ -355,40 +354,17 @@
     </div>
   </footer>
 
-  <!-- JS Leaflet -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-  <!-- Script del Mapa y Chatbot -->
+  <!-- Script del Chatbot -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // --- 1. MAPA LEAFLET ---
-      const defaultCoords = [2.4419, -76.6063];
-      const map = L.map('map').setView(defaultCoords, 13);
-
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap'
-      }).addTo(map);
-
-      if ("geolocation" in navigator) {
-        navigator.geolocation.getCurrentPosition(position => {
-          const { latitude, longitude } = position.coords;
-          map.setView([latitude, longitude], 15);
-          L.marker([latitude, longitude]).addTo(map).bindPopup("<b>¡Estás aquí!</b>").openPopup();
-        }, () => {
-          L.marker(defaultCoords).addTo(map).bindPopup("Ubicación por defecto").openPopup();
-        });
-      } else {
-        L.marker(defaultCoords).addTo(map).bindPopup("Geolocalización no soportada").openPopup();
-      }
-
-      // --- 2. CONTROLES DEL CHATBOT ---
+      // --- CONTROLES DEL CHATBOT ---
       const toggleBtn = document.getElementById('toggleChat');
       const closeBtn = document.getElementById('closeChat');
       const chatWindow = document.getElementById('chatWindow');
       const chatForm = document.getElementById('chatForm');
       const userInput = document.getElementById('userInput');
       const chatMessages = document.getElementById('chatMessages');
+      const cardIa = document.getElementById('card-ia');
 
       if (toggleBtn && chatWindow) {
         toggleBtn.addEventListener('click', () => chatWindow.classList.toggle('active'));
@@ -398,7 +374,14 @@
         closeBtn.addEventListener('click', () => chatWindow.classList.remove('active'));
       }
 
-      // --- 3. CONEXIÓN DIRECTA CON GEMINI API ---
+      if (cardIa && chatWindow) {
+        cardIa.addEventListener('click', () => {
+          chatWindow.classList.add('active');
+          userInput.focus();
+        });
+      }
+
+      // --- CONEXIÓN DIRECTA CON GEMINI API ---
       let conversationHistory = [];
 
       chatForm.addEventListener('submit', async (e) => {

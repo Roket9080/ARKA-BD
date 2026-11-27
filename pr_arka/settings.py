@@ -167,13 +167,30 @@ JAZZMIN_SETTINGS = {
     "site_title": "ARKA Admin",
     "site_header": "ARKA",
     "site_brand": "Administración ARKA",
-    "welcome_sign": "Bienvenido al Panel de Control ARKA",
-    "copyright": "ARKA 2026",
+    "site_logo": "app_miguel/img/angel.jpeg",
+    "login_logo": "app_miguel/img/angel.jpeg",
+    "site_icon": "app_miguel/img/angel.jpeg",
+    "site_logo_classes": "img-circle",
+    "welcome_sign": "Panel de Gestión Clínica y Soporte ARKA",
+    "copyright": "ARKA",
     "search_model": ["auth.User"],
-    "show_ui_builder": False,
-}
+    "custom_css": "app_miguel/css/admin_arka.css",
+    # ... resto de tu configuración (icons, etc.) ...
 
-JAZZMIN_UI_TWEAKS = {
-    "theme": "darkly",
-    "dark_mode_theme": "darkly",
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.Group": "fas fa-users",
+        "App_Gomez.AtencionMedica": "fas fa-heartbeat",
+        "App_Gomez.CasoRiesgo": "fas fa-exclamation-triangle",
+        "App_Miguel.Requerimiento": "fas fa-clipboard-list",
+        "account.EmailAddress": "fas fa-envelope",
+        "socialaccount.SocialAccount": "fas fa-share-alt",
+        "socialaccount.SocialApp": "fas fa-key",
+        "socialaccount.SocialToken": "fas fa-shield-alt",
+        "sites.Site": "fas fa-globe",
+    },
+    "default_icon_parents": "fas fa-folder",
+    "default_icon_children": "fas fa-circle-notch",
+    "show_ui_builder": False,
 }

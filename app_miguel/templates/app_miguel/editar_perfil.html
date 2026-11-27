@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKA - Mi Perfil</title>
+    <link rel="icon" type="image/jpeg" href="{% static 'app_miguel/img/angel.jpeg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'app_miguel/css/arka.css' %}">
+</head>
+<body class="page-principal">
+
+    <header class="navbar-container">
+        <div class="navbar">
+            <a href="{% url 'principal' %}" class="logo">
+                <div class="logo-arka-neon">
+                    <img src="{% static 'app_miguel/img/angel.jpeg' %}" alt="Logo ARKA">
+                </div>
+                <span class="logo-arka-text">ARKA</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'principal' %}">Panel</a>
+                <a href="/chat/">Chatbot</a>
+                <a href="/liseth/">Bienestar</a>
+                <a href="/alejandro/">Recursos</a>
+            </nav>
+
+            <a href="{% url 'principal' %}" class="btn-outline-square">← Volver al Panel</a>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="profile-page-wrapper">
+
+            <!-- COLUMNA IZQUIERDA: Resumen Visual del Usuario -->
+            <aside class="profile-summary-card">
+                <div class="profile-cover-banner"></div>
+
+                <div class="profile-avatar-stage">
+                    <div class="profile-preview-box">
+                        {% if perfil.avatar %}
+                            <img id="avatarPreview" src="{{ perfil.avatar.url }}" alt="Foto de perfil">
+                        {% else %}
+                            <img id="avatarPreview" src="{% static 'app_miguel/img/angel.jpeg' %}" alt="Foto por defecto">
+                        {% endif %}
+                    </div>
+                    <span class="profile-online-pill">🟢 Activo en ARKA</span>
+                </div>
+
+                <div class="profile-identity-info">
+                    <h2>{{ usuario.username }}</h2>
+                    <p class="profile-email">{{ usuario.email|default:"Cuenta verificada ARKA" }}</p>
+
+                    <div class="profile-meta-list">
+                        <div class="profile-meta-item">
+                            <span>Rol en plataforma</span>
+                            <strong>{% if usuario.is_staff %}Especialista / Staff{% else %}Usuario ARKA{% endif %}</strong>
+                        </div>
+                        <div class="profile-meta-item">
+                            <span>Miembro desde</span>
+                            <strong>{{ usuario.date_joined|date:"d M, Y" }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- COLUMNA DERECHA: Formulario de Edición -->
+            <section class="profile-editor-card">
+                <div class="profile-card-header">
+                    <span class="module-badge">Configuración de Cuenta</span>
+                    <h2>Editar Perfil</h2>
+                    <p>Personaliza cómo te ves dentro de tu espacio seguro en ARKA.</p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="{% if message.tags == 'error' %}alert-error{% else %}alert-success-arka{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" enctype="multipart/form-data" class="profile-editor-form">
+                    {% csrf_token %}
+
+                    <div class="profile-field">
+                        <label for="id_username">Nombre de usuario</label>
+                        <div class="input-with-prefix">
+                            <span class="input-prefix">@</span>
+                            <input type="text" id="id_username" name="username" value="{{ usuario.username }}" placeholder="Tu nombre de usuario" required>
+                        </div>
+                        <small class="field-hint">Este nombre aparecerá en tu barra superior y menú personal.</small>
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Foto de perfil</label>
+                        <label for="id_avatar" class="custom-file-dropzone">
+                            <span class="file-drop-icon">📸</span>
+                            <div class="file-drop-text">
+                                <strong id="fileNameLabel">Haz clic para subir una nueva imagen</strong>
+                                <span>PNG, JPG o WEBP (se previsualiza a la izquierda)</span>
+                            </div>
+                        </label>
+                        <input type="file" id="id_avatar" name="avatar" accept="image/*" class="hidden-file-input">
+                    </div>
+
+                    <div class="profile-form-actions">
+                        <a href="{% url 'principal' %}" class="btn-outline-square">Cancelar</a>
+                        <button type="submit" class="btn-gradient">Guardar Cambios</button>
+                    </div>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="{% static 'app_miguel/js/perfil.js' %}"></script>
+</body>
+</html>
