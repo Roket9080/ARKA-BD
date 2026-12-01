@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKA PRO - Perfil del Especialista</title>
+    <link rel="stylesheet" href="{% static 'app_cristian/css/estilos.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'app_cristian/css/perfil_pro.css' %}?v=1">
+</head>
+<body class="arka-body">
+
+    <!-- Barra de navegación superior -->
+    <header class="arka-navbar">
+        <a href="{% url 'panel_profesional' %}" class="arka-brand">
+            <img src="{% static 'app_miguel/img/angel.jpeg' %}" alt="Logo ARKA" class="arka-logo-img">
+            <span class="arka-logo-text">ARKA <small class="role-tag">PRO</small></span>
+        </a>
+
+        <nav class="arka-nav-links">
+            <a href="{% url 'panel_profesional' %}">Panel Clínico</a>
+            <a href="#casos">Pacientes</a>
+            <a href="#chats">Consultas</a>
+            <a href="#evaluaciones">Evaluaciones</a>
+            <a href="#reportes">Reportes</a>
+        </nav>
+
+        <div class="arka-nav-actions">
+            <span class="badge-alerta-sos" title="Alertas críticas activas">
+                <span class="sos-dot"></span> 2 Alertas Activas
+            </span>
+            <a href="{% url 'perfil_profesional' %}" class="arka-avatar-ring active-ring" title="Perfil Profesional">🩺</a>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal del Perfil -->
+    <main class="pro-dashboard-container">
+
+        <div class="perfil-top-bar">
+            <a href="{% url 'panel_profesional' %}" class="btn-back-panel">← Volver al Panel Clínico</a>
+            <span class="badge-verificado">✔ Cuenta Clínica Verificada</span>
+        </div>
+
+        {% if mensaje_exito %}
+            <div class="alert-pro-success">{{ mensaje_exito }}</div>
+        {% endif %}
+
+        <div class="perfil-pro-grid">
+
+            <!-- Columna Izquierda: Tarjeta de Identidad y Credencial -->
+            <aside class="perfil-id-card">
+                <div class="perfil-avatar-circle">🩺</div>
+                <h2 class="perfil-nombre">
+                    {{ request.user.get_full_name|default:request.user.username|default:"Especialista ARKA" }}
+                </h2>
+                <p class="perfil-especialidad">
+                    {{ request.user.especialidad|default:"Psicología Clínica y Salud Psicosocial" }}
+                </p>
+
+                <div class="credencial-box">
+                    <span class="credencial-label">CREDENCIAL / RETHUS</span>
+                    <strong class="credencial-value">
+                        {{ request.user.numero_credencial|default:"TP-COL-904821" }}
+                    </strong>
+                    <span class="credencial-institucion">
+                        {{ request.user.institucion_aval|default:"Red Psicosocial Popayán" }}
+                    </span>
+                </div>
+
+                <div class="perfil-meta-list">
+                    <div class="meta-row">
+                        <span>Rol en plataforma:</span>
+                        <strong>{{ request.user.rol|default:"Profesional"|title }}</strong>
+                    </div>
+                    <div class="meta-row">
+                        <span>Estado de atención:</span>
+                        <strong class="text-online">● Disponible</strong>
+                    </div>
+                </div>
+
+                <a href="{% url 'login_profesional' %}" class="btn-cerrar-sesion-pro">
+                    Cerrar Sesión Segura
+                </a>
+            </aside>
+
+            <!-- Columna Derecha: Formulario de Datos y Horarios (RF-UN-003) -->
+            <section class="perfil-form-card">
+                <div class="form-card-header">
+                    <h3>Información Profesional y Disponibilidad</h3>
+                    <p>Mantén actualizados tus horarios de atención y datos de contacto institucional.</p>
+                </div>
+
+                <form method="POST" action="{% url 'perfil_profesional' %}" class="perfil-edit-form">
+                    {% csrf_token %}
+
+                    <div class="form-row-2">
+                        <div class="pro-input-group">
+                            <label for="first_name">Nombres Completos</label>
+                            <input type="text" id="first_name" name="first_name" 
+                                   value="{{ request.user.first_name|default:'Cristian David' }}" required>
+                        </div>
+                        <div class="pro-input-group">
+                            <label for="last_name">Apellidos Completos</label>
+                            <input type="text" id="last_name" name="last_name" 
+                                   value="{{ request.user.last_name|default:'Vitonco' }}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="pro-input-group">
+                            <label for="email">Correo Institucional</label>
+                            <input type="email" id="email" name="email" 
+                                   value="{{ request.user.email|default:'especialista@arka.edu.co' }}" required>
+                        </div>
+                        <div class="pro-input-group">
+                            <label for="telefono">Teléfono de Contacto</label>
+                            <input type="text" id="telefono" name="telefono" 
+                                   value="{{ request.user.telefono|default:'312 000 0000' }}" required>
+                        </div>
+                    </div>
+
+                    <div class="pro-input-group">
+                        <label for="especialidad">Área / Especialidad Psicosocial</label>
+                        <input type="text" id="especialidad" name="especialidad" 
+                               value="{{ request.user.especialidad|default:'Psicología Clínica - Prevención y Crisis' }}">
+                    </div>
+
+                    <div class="pro-input-group">
+                        <label for="horario">Disponibilidad y Horarios de Atención (Obligatorio)</label>
+                        <input type="text" id="horario" name="horario" 
+                               value="{{ request.user.horario_disponibilidad|default:'Lunes a Viernes · 8:00 AM - 12:00 PM y 2:00 PM - 6:00 PM' }}" 
+                               required>
+                    </div>
+
+                    <div class="pro-input-group">
+                        <label for="direccion">Sede o Dirección de Atención</label>
+                        <input type="text" id="direccion" name="direccion" 
+                               value="{{ request.user.direccion|default:'Popayán, Cauca - Atención Virtual y Presencial' }}">
+                    </div>
+
+                    <div class="form-actions-right">
+                        <button type="submit" class="btn-arka-pill">Guardar Cambios del Perfil</button>
+                    </div>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>

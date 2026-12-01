@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKA - Panel Profesional de Salud</title>
+    <!-- Estilos base del proyecto + estilos específicos del panel profesional -->
+    <link rel="stylesheet" href="{% static 'app_cristian/css/estilos.css' %}?v=9">
+    
+</head>
+<body class="arka-body">
+
+    <!-- Barra de navegación principal (Rol: Profesional) -->
+    <header class="arka-navbar">
+        <a href="{% url 'panel_profesional' %}" class="arka-brand">
+            <img src="{% static 'app_miguel/img/angel.jpeg' %}" alt="Logo ARKA" class="arka-logo-img">
+            <span class="arka-logo-text">ARKA <small class="role-tag">PRO</small></span>
+        </a>
+
+        <nav class="arka-nav-links">
+            <a href="#inicio" class="activo">Panel Clínico</a>
+            <a href="#casos">Pacientes</a>
+            <a href="#chats">Consultas</a>
+            <a href="#evaluaciones">Evaluaciones</a>
+            <a href="#reportes">Reportes</a>
+        </nav>
+
+        <div class="arka-nav-actions">
+            <span class="badge-alerta-sos" title="Alertas críticas activas">
+                <span class="sos-dot"></span> 2 Alertas Activas
+            </span>
+            <a href="{% url 'perfil_profesional' %}" class="arka-avatar-ring" title="Perfil Profesional">🩺</a>
+        </div>
+    </header>
+
+    <!-- Contenido principal con scroll -->
+    <main class="pro-dashboard-container">
+
+        <!-- Cabecera de bienvenida -->
+        <section class="pro-welcome-banner">
+            <div>
+                <span class="pro-pill-badge">Módulo Especialistas · Salud Psicosocial</span>
+                <h1 class="pro-welcome-title">Bienvenido, Especialista</h1>
+                <p class="pro-welcome-subtitle">
+                    Gestión clínica, acompañamiento en tiempo real y seguimiento preventivo de usuarios.
+                </p>
+            </div>
+            <div class="pro-quick-stats">
+                <div class="stat-box">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Pacientes Activos</span>
+                </div>
+                <div class="stat-box stat-warning">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Riesgo Alto</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Citas Hoy</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fila 1: Atención Directa y Gestión Clínica (RF-NU-005, RF-NU-010, RF-NU-009) -->
+        <h2 class="pro-section-heading">Atención e Intervención Directa</h2>
+        <section class="pro-cards-grid">
+
+            <!-- Tarjeta 1: Chat Personal con Usuarios en Riesgo (RF-NU-010) -->
+            <article class="arka-module-card card-highlight-danger">
+                <span class="card-top-badge badge-danger">Prioridad Alta</span>
+                <div class="card-icon-box">💬</div>
+                <h3 class="card-title">Chat Directo en Riesgo</h3>
+                <p class="card-desc">
+                    Canal privado 1 a 1 para brindar contención inmediata a usuarios que activaron solicitud de ayuda.
+                </p>
+                <a href="#" class="btn-arka-pill">Atender Ahora</a>
+            </article>
+
+            <!-- Tarjeta 2: Gestión de Pacientes y Planes (RF-NU-005 / RF-NU-015) -->
+            <article class="arka-module-card">
+                <span class="card-top-badge">Seguimiento</span>
+                <div class="card-icon-box">📋</div>
+                <h3 class="card-title">Casos y Planes de Apoyo</h3>
+                <p class="card-desc">
+                    Consulta historiales clínicos digitales, registra valoraciones y actualiza planes de intervención.
+                </p>
+                <a href="#" class="btn-arka-pill-outline">Ver Pacientes</a>
+            </article>
+
+            <!-- Tarjeta 3: Moderación de Chat Grupal (RF-NU-009) -->
+            <article class="arka-module-card">
+                <span class="card-top-badge">Comunidad</span>
+                <div class="card-icon-box">👥</div>
+                <h3 class="card-title">Chats Grupales</h3>
+                <p class="card-desc">
+                    Supervisa grupos de apoyo, orienta conversaciones y realiza intervenciones preventivas.
+                </p>
+                <a href="#" class="btn-arka-pill-outline">Entrar a Salas</a>
+            </article>
+
+        </section>
+
+        <!-- Fila 2: Diagnóstico, Ubicación y Reportes (RF-UN-007, RF-NU-008, RF-NU-012) -->
+        <h2 class="pro-section-heading">Diagnóstico, Emergencias y Analítica</h2>
+        <section class="pro-cards-grid">
+
+            <!-- Tarjeta 4: Evaluaciones Emocionales (RF-UN-007) -->
+            <article class="arka-module-card">
+                <span class="card-top-badge">Valoración</span>
+                <div class="card-icon-box">🧠</div>
+                <h3 class="card-title">Evaluaciones Emocionales</h3>
+                <p class="card-desc">
+                    Revisa resultados de cuestionarios afectivos aplicados y genera informes de nivel de riesgo.
+                </p>
+                <a href="#" class="btn-arka-pill-outline">Revisar Tests</a>
+            </article>
+
+            <!-- Tarjeta 5: Geolocalización Autorizada (RF-NU-008) -->
+            <article class="arka-module-card">
+                <span class="card-top-badge">Emergencia</span>
+                <div class="card-icon-box">📍</div>
+                <h3 class="card-title">Monitoreo SOS y Ubicación</h3>
+                <p class="card-desc">
+                    Visualiza coordenadas autorizadas por pacientes en alerta crítica para activación de ruta de emergencia.
+                </p>
+                <a href="#" class="btn-arka-pill-outline">Ver Alertas SOS</a>
+            </article>
+
+            <!-- Tarjeta 6: Reportes Profesionales (RF-NU-012) -->
+            <article class="arka-module-card">
+                <span class="card-top-badge">Estadísticas</span>
+                <div class="card-icon-box">📊</div>
+                <h3 class="card-title">Reportes e Indicadores</h3>
+                <p class="card-desc">
+                    Filtra casos por nivel de riesgo, rango de edad y estado de seguimiento para análisis clínico.
+                </p>
+                <a href="#" class="btn-arka-pill-outline">Generar Reporte</a>
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

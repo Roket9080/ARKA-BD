@@ -11,4 +11,12 @@ urlpatterns = [
     path('emergencia/',
          views.requerimiento2,
          name='requerimiento2'),
+    
+    path('panel-profesional/',
+         views.panel_profesional,
+         name='panel_profesional'),
+    
+    path('perfil-profesional/',
+         views.perfil_profesional, 
+         name='perfil_profesional'),
 ]
